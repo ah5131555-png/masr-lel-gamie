@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE = 'masr-lel-gamie-v1';
+var CACHE = 'masr-lel-gamie-v2';
 
 var CORE = [
   './',
@@ -77,14 +77,17 @@ self.addEventListener('fetch', function (event) {
   }
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (cache) { cache.put('index.html', copy); });
-        return res;
-      }).catch(function () {
-        return caches.match('index.html').then(function (hit) {
+      caches.match('index.html').then(function (hit) {
+        var net = fetch(req).then(function (res) {
+          if (res && res.status === 200) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) { cache.put('index.html', copy); });
+          }
+          return res;
+        }).catch(function () {
           return hit || caches.match('./');
         });
+        return hit || net;
       })
     );
     return;
