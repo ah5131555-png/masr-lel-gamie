@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE = 'web-2026-12-09-1210';
+var CACHE = 'web-2026-12-09-1230';
 
 var CORE = [
   './',
@@ -53,12 +53,6 @@ self.addEventListener('activate', function (event) {
       );
     }).then(function () {
       return self.clients.claim();
-    }).then(function () {
-      return self.clients.matchAll({ type: 'window' });
-    }).then(function (list) {
-      list.forEach(function (client) {
-        if (client.navigate) { client.navigate(client.url).catch(function () {}); }
-      });
     })
   );
 });
