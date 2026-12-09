@@ -68,7 +68,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-1230';
+    window.__BUILD__ = 'web-2026-12-09-1240';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
@@ -148,10 +148,21 @@
           document.body.appendChild(tp);
         }
         var fv = document.querySelector('flutter-view');
-        var cv = document.querySelector('canvas');
-        if (!cv) { var sh = document.querySelector('flt-scene-host'); if (sh && sh.shadowRoot) { cv = sh.shadowRoot.querySelector('canvas'); } }
-        if (!cv) { var cc = document.querySelector('flt-canvas-container'); if (cc && cc.shadowRoot) { cv = cc.shadowRoot.querySelector('canvas'); } }
-        if (!cv) { cv = document.querySelector('flt-canvas-container'); }
+        function deepFind(sel) {
+          var q = [document], guard = 0;
+          while (q.length && guard < 400) {
+            guard++;
+            var root = q.shift();
+            var el = root.querySelector(sel);
+            if (el) { return el; }
+            var all = root.querySelectorAll('*');
+            for (var i = 0; i < all.length; i++) { if (all[i].shadowRoot) { q.push(all[i].shadowRoot); } }
+          }
+          return null;
+        }
+        var cv = deepFind('canvas');
+        var cc = deepFind('flt-canvas-container');
+        function bg(e) { var st = getComputedStyle(e); return st.backgroundColor + ' / ' + (st.backgroundImage && st.backgroundImage !== 'none' ? 'صورة' : 'لا'); }
         function rect(e) { if (!e) { return 'لا يوجد'; } var r = e.getBoundingClientRect(); return Math.round(r.top) + '..' + Math.round(r.bottom) + ' ارتفاع ' + Math.round(r.height); }
         var bt = document.getElementById('sa-probe');
         var meta = document.querySelector('meta[name="theme-color"]');
@@ -159,12 +170,12 @@
         return [
           'نافذة ' + window.innerHeight + '، مستند ' + document.documentElement.clientHeight + '، مرئي ' + (vv ? Math.round(vv.height) : -1),
           'قماش ' + rect(cv),
-          'مضيف ' + rect(fv),
+          'مضيف ' + rect(fv || cc),
           'حاشية أعلى ' + Math.round(tp.getBoundingClientRect().height) + '، أسفل ' + (bt ? Math.round(bt.getBoundingClientRect().height) : -1),
           'وضع مستقل ' + (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches ? 'نعم' : 'لا'),
           'لون الواجهة ' + (meta ? meta.content : '-'),
-          'خلفية html ' + getComputedStyle(document.documentElement).backgroundColor,
-          'خلفية body ' + getComputedStyle(document.body).backgroundColor
+          'خلفية html ' + bg(document.documentElement),
+          'خلفية body ' + bg(document.body)
         ].join('\n');
       } catch (e) { return 'تعذر القراءة'; }
     };
