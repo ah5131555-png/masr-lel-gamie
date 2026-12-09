@@ -24,13 +24,13 @@
     flutter-view, #flutter-view, flt-glass-pane, flt-scene-host { width: 100% !important; height: 100% !important; }
     #sa-probe { position: fixed; left: 0; bottom: 0; width: 1px; height: env(safe-area-inset-bottom, 0px); visibility: hidden; pointer-events: none; }
     body { font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Kufi Arabic", "Tahoma", sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-    #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: linear-gradient(180deg, #08315F 0%, #14589B 34%, #1E6FBF 52%, #E3B475 84%, #F8E2B6 100%); z-index: 2147483000; transition: opacity .45s ease, visibility .45s ease; }
+    #boot { position: fixed; inset: 0; contain: strict; transform: translateZ(0); will-change: opacity; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: linear-gradient(180deg, #08315F 0%, #14589B 34%, #1E6FBF 52%, #E3B475 84%, #F8E2B6 100%); z-index: 2147483000; transition: opacity .45s ease, visibility .45s ease; }
     #boot.done { opacity: 0; visibility: hidden; }
-    #boot .mark { width: 132px; height: 132px; border-radius: 30px; object-fit: cover; filter: drop-shadow(0 18px 38px rgba(0, 0, 0, .45)); animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+    #boot .mark { width: 132px; height: 132px; border-radius: 30px; object-fit: cover; backface-visibility: hidden; transform: translateZ(0); filter: drop-shadow(0 18px 38px rgba(0, 0, 0, .45)); animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
     #boot .title { margin-top: 26px; font-size: 30px; font-weight: 800; letter-spacing: .5px; color: #FFFFFF; text-shadow: 0 2px 14px rgba(6, 36, 58, .35); animation: rise .9s cubic-bezier(.2, .8, .2, 1) .08s both; }
     #boot .sub { margin-top: 10px; font-size: 14px; font-weight: 600; color: #EAF4FF; animation: rise .9s cubic-bezier(.2, .8, .2, 1) .16s both; }
     #boot .bar { margin-top: 34px; width: 148px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .28); overflow: hidden; }
-    #boot .bar i { display: block; width: 40%; height: 100%; border-radius: 3px; background: linear-gradient(90deg, rgba(58, 211, 240, 0), #3AD3F0, rgba(58, 211, 240, 0)); animation: slide 1.15s ease-in-out infinite; }
+    #boot .bar i { display: block; width: 40%; height: 100%; border-radius: 3px; backface-visibility: hidden; will-change: transform; background: linear-gradient(90deg, rgba(58, 211, 240, 0), #3AD3F0, rgba(58, 211, 240, 0)); animation: slide 1.15s ease-in-out infinite; }
     @keyframes slide { 0% { transform: translateX(160%); } 100% { transform: translateX(-160%); } }
     @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { #boot .mark, #boot .title, #boot .sub { animation: none; } #boot .bar i { animation-duration: 2.4s; } }
@@ -39,7 +39,7 @@
 </head>
 <body>
   <div id="boot">
-    <img class="mark" src="icons/Icon-512.png" alt="مصر للجميع" width="132" height="132" decoding="sync">
+    <img class="mark" src="icons/Icon-512.png" alt="مصر للجميع" width="132" height="132" decoding="async" fetchpriority="high">
     <div class="title">مصر للجميع</div>
     <div class="sub">دليلك السياحي في مصر</div>
     <div class="bar"><i></i></div>
@@ -68,7 +68,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-1040';
+    window.__BUILD__ = 'web-2026-12-09-1050';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
