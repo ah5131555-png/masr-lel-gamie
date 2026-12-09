@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE = 'web-2026-12-09-0545';
+var CACHE = 'web-2026-12-09-0555';
 
 var CORE = [
   './',
