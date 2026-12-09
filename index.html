@@ -59,7 +59,7 @@
         boot.className = 'done';
         setTimeout(function () { if (boot && boot.parentNode) { boot.parentNode.removeChild(boot); } }, 600);
       }
-      window.addEventListener('flutter-first-frame', hide);
+      window.addEventListener('flutter-first-frame', function () { hide(false); });
       setTimeout(function () {
         if (!done && !document.querySelector('flt-glass-pane')) { document.getElementById('bootFail').style.display = 'block'; }
       }, 20000);
@@ -67,7 +67,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-0730';
+    window.__BUILD__ = 'web-2026-12-09-0740';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
