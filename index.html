@@ -21,7 +21,7 @@
     html, body { margin: 0; padding: 0; height: 100%; background: #F8E2B6; }
     html, body { height: -webkit-fill-available; height: 100dvh; }
     #flutter-view, flt-glass-pane, flt-scene-host { height: 100% !important; }
-    flutter-view, #flutter-view, flt-glass-pane, flt-scene-host { width: 100% !important; height: 100% !important; }
+    flutter-view, #flutter-view, flt-glass-pane, flt-scene-host { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important; min-height: 100% !important; }
     #sa-probe { position: fixed; left: 0; bottom: 0; width: 1px; height: env(safe-area-inset-bottom, 0px); visibility: hidden; pointer-events: none; }
     body { font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Kufi Arabic", "Tahoma", sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
     #boot { position: fixed; inset: 0; contain: strict; transform: translateZ(0); will-change: opacity; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: linear-gradient(180deg, #08315F 0%, #14589B 34%, #1E6FBF 52%, #E3B475 84%, #F8E2B6 100%); z-index: 2147483000; transition: opacity .45s ease, visibility .45s ease; }
@@ -68,7 +68,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-1110';
+    window.__BUILD__ = 'web-2026-12-09-1120';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
