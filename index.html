@@ -22,7 +22,7 @@
     body { font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Noto Kufi Arabic", "Tahoma", sans-serif; overflow: hidden; -webkit-tap-highlight-color: transparent; }
     #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: radial-gradient(120% 90% at 50% 0%, #0F4A55 0%, #07222B 58%, #041419 100%); z-index: 2147483000; transition: opacity .45s ease, visibility .45s ease; }
     #boot.done { opacity: 0; visibility: hidden; }
-    #boot .mark { width: 132px; height: 132px; filter: drop-shadow(0 18px 38px rgba(0, 0, 0, .45)); animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+    #boot .mark { width: 132px; height: 132px; border-radius: 30px; object-fit: cover; filter: drop-shadow(0 18px 38px rgba(0, 0, 0, .45)); animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
     #boot .title { margin-top: 26px; font-size: 30px; font-weight: 800; letter-spacing: .5px; color: #F3E3BC; animation: rise .9s cubic-bezier(.2, .8, .2, 1) .08s both; }
     #boot .sub { margin-top: 10px; font-size: 14px; font-weight: 600; color: #9FC2C4; animation: rise .9s cubic-bezier(.2, .8, .2, 1) .16s both; }
     #boot .bar { margin-top: 34px; width: 148px; height: 3px; border-radius: 3px; background: rgba(233, 185, 78, .18); overflow: hidden; }
@@ -35,33 +35,7 @@
 </head>
 <body>
   <div id="boot">
-    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="مصر للجميع">
-      <defs>
-        <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0B3C49"/>
-          <stop offset="1" stop-color="#14887A"/>
-        </linearGradient>
-        <linearGradient id="sunG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#FFF0C2"/>
-          <stop offset="1" stop-color="#E9A93A"/>
-        </linearGradient>
-        <clipPath id="disc"><circle cx="50" cy="50" r="50"/></clipPath>
-      </defs>
-      <g clip-path="url(#disc)">
-        <rect width="100" height="100" fill="url(#bgG)"/>
-        <circle cx="50" cy="47" r="31" fill="#FFE29A" opacity=".2"/>
-        <circle cx="50" cy="47" r="25" fill="url(#sunG)"/>
-        <polygon points="22,62 6,84 38,84" fill="#7A4B1E"/>
-        <polygon points="22,62 22,84 38,84" fill="#5A3512"/>
-        <polygon points="80,60 62,84 98,84" fill="#7A4B1E"/>
-        <polygon points="80,60 80,84 98,84" fill="#5A3512"/>
-        <polygon points="50,28 14,84 52,84" fill="#F6D58E"/>
-        <polygon points="50,28 52,84 88,84" fill="#D9964A"/>
-        <path d="M0,84 C12,81.8 24,86.2 36,84 C48,81.8 62,86.2 74,84 C86,81.8 94,86.2 100,84 L100,100 L0,100 Z" fill="#F3EBD8"/>
-        <path d="M0,91 C12,88.8 24,93.2 36,91 C48,88.8 62,93.2 74,91 C86,88.8 94,93.2 100,91 L100,100 L0,100 Z" fill="#0E6F6A"/>
-      </g>
-      <circle cx="50" cy="50" r="49" fill="none" stroke="#E9B94E" stroke-width="2.4"/>
-    </svg>
+    <img class="mark" src="icons/Icon-512.png" alt="مصر للجميع" width="132" height="132" decoding="sync">
     <div class="title">مصر للجميع</div>
     <div class="sub">دليلك السياحي في مصر</div>
     <div class="bar"><i></i></div>
@@ -85,7 +59,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-0610';
+    window.__BUILD__ = 'web-2026-12-09-0620';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
