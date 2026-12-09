@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE = 'masr-lel-gamie-v8';
+var CACHE = 'web-2026-12-09-0545';
 
 var CORE = [
   './',
@@ -53,8 +53,18 @@ self.addEventListener('activate', function (event) {
       );
     }).then(function () {
       return self.clients.claim();
+    }).then(function () {
+      return self.clients.matchAll({ type: 'window' });
+    }).then(function (list) {
+      list.forEach(function (client) {
+        if (client.navigate) { client.navigate(client.url).catch(function () {}); }
+      });
     })
   );
+});
+
+self.addEventListener('message', function (event) {
+  if (event.data === 'take-over') { self.skipWaiting(); }
 });
 
 function isSameOrigin(url) {
@@ -77,17 +87,32 @@ self.addEventListener('fetch', function (event) {
   }
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('index.html').then(function (hit) {
-        var net = fetch(req).then(function (res) {
+      new Promise(function (resolve) {
+        var settled = false;
+        var timer = setTimeout(function () {
+          if (settled) { return; }
+          settled = true;
+          caches.match('index.html').then(function (hit) {
+            resolve(hit || fetch(req));
+          }).catch(function () { resolve(fetch(req)); });
+        }, 3500);
+        fetch(req).then(function (res) {
           if (res && res.status === 200) {
             var copy = res.clone();
             caches.open(CACHE).then(function (cache) { cache.put('index.html', copy); });
           }
-          return res;
+          if (settled) { return; }
+          settled = true;
+          clearTimeout(timer);
+          resolve(res);
         }).catch(function () {
-          return hit || caches.match('./');
+          if (settled) { return; }
+          settled = true;
+          clearTimeout(timer);
+          caches.match('index.html').then(function (hit) {
+            resolve(hit || caches.match('./'));
+          });
         });
-        return hit || net;
       })
     );
     return;

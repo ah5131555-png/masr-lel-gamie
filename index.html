@@ -85,11 +85,43 @@
     })();
   </script>
   <script>
-    if ('serviceWorker' in navigator) {
+    window.__BUILD__ = 'web-2026-12-09-0545';
+    (function () {
+      if (!('serviceWorker' in navigator)) { return; }
+      var reg = null;
+      var reloaded = false;
+      function adopt() {
+        if (reloaded) { return; }
+        reloaded = true;
+        if (sessionStorage.getItem('build_reload') === window.__BUILD__) { return; }
+        sessionStorage.setItem('build_reload', window.__BUILD__);
+        caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }).then(function () { location.reload(); }).catch(function () { location.reload(); });
+      }
+      function check() {
+        fetch('version-web.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+          return r.ok ? r.text() : null;
+        }).then(function (t) {
+          if (!t) { return; }
+          if (t.trim() !== window.__BUILD__) {
+            if (reg) { reg.update().then(adopt).catch(adopt); } else { adopt(); }
+          }
+        }).catch(function () {});
+      }
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () {});
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) {
+          reg = r;
+          if (r.waiting) { r.waiting.postMessage('take-over'); }
+          check();
+          setTimeout(check, 4000);
+          setInterval(check, 60000);
+        }).catch(function () {});
       });
-    }
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') { check(); }
+      });
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
