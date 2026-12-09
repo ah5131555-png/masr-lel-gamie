@@ -62,7 +62,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-0640';
+    window.__BUILD__ = 'web-2026-12-09-0650';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
@@ -110,7 +110,7 @@
         var vv = window.visualViewport;
         var h = Math.round((vv && vv.height) ? vv.height : window.innerHeight);
         if (!h || h < 200) { h = Math.round(window.innerHeight); }
-        var list = [document.getElementById('flutter-view')];
+        var list = [document.querySelector('flutter-view'), document.getElementById('flutter-view')];
         var nodes = document.querySelectorAll('flt-glass-pane, flt-scene-host');
         for (var i = 0; i < nodes.length; i++) { list.push(nodes[i]); }
         for (var j = 0; j < list.length; j++) {
