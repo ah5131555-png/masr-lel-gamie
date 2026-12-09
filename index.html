@@ -6,7 +6,7 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="مصر للجميع — دليل سياحي تفاعلي للأماكن والمعالم في مصر، مصمم ليكون متاحًا للجميع.">
-  <meta name="theme-color" content="#07222B">
+  <meta name="theme-color" content="#0E1716">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +18,7 @@
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; height: 100%; background: #07222B; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #0E1716; }
     html, body { height: -webkit-fill-available; height: 100dvh; }
     #flutter-view, flt-glass-pane, flt-scene-host { height: 100% !important; }
     flutter-view, #flutter-view { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
@@ -69,7 +69,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-0800';
+    window.__BUILD__ = 'web-2026-12-09-0810';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
@@ -115,8 +115,13 @@
       window.__SAFE_BOTTOM = 0;
       function fit() {
         var vv = window.visualViewport;
-        var h = Math.round((vv && vv.height) ? vv.height : window.innerHeight);
+        var vh = (vv && vv.height) ? Math.round(vv.height + (vv.offsetTop || 0)) : 0;
+        var h = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, vh);
         if (!h || h < 200) { h = Math.round(window.innerHeight); }
+        var nodes = document.querySelectorAll('flutter-view, #flutter-view, flt-glass-pane, flt-scene-host');
+        for (var i = 0; i < nodes.length; i++) {
+          if (nodes[i] && nodes[i].style) { nodes[i].style.setProperty('height', h + 'px', 'important'); }
+        }
         var sb = probe.offsetHeight || 0;
         window.__SAFE_BOTTOM = sb > 0 && sb < 80 ? sb : 0;
         document.documentElement.style.setProperty('--app-h', h + 'px');
