@@ -100689,7 +100689,7 @@ m=h.ay
 m=A.U(m==="\u0628\u062f\u0648\u0646"?"\u0628\u062f\u0648\u0646 \u0627\u062d\u062a\u064a\u0627\u062c \u062e\u0627\u0635":"\u0627\u062d\u062a\u064a\u0627\u062c: "+m,i,i,i,i,i,i)
 l=t.p
 m=A.b([p,B.av,o,B.cb,new A.MO(n,m,i),B.bH,new A.qr(B.Fg,!0,new A.aiV(a),i,i,i,i,B.q,i,!1,i,!0,i,new A.Hm(B.aaz,B.rV,i,i,i),i)],l)
-m.push(new A.aH(B.ln,A.U("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-0600",i,i,i,A.em(i,i,B.j.aR(0.8),i,i,i,i,i,i,i,i,11,i,i,i,i,i,!0,i,i,i,i,i,i,i,i),i,i),i))
+m.push(new A.aH(B.ln,A.U("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-0610",i,i,i,A.em(i,i,B.j.aR(0.8),i,i,i,i,i,i,i,i,11,i,i,i,i,i,!0,i,i,i,i,i,i,i,i),i,i),i))
 s=A.c_(i,A.bm(m,B.p,i,B.m,B.n),B.q,i,new A.b8(i,i,i,q,i,new A.dZ(B.e9,B.d5,B.aS,s,i,i),B.L),i,i,i,i,B.eq,i,i,i)
 q=this.a
 g=A.bz(A.b([q.B1(a,""+f.a,"\u0645\u0641\u0636\u0644\u0629",B.fH),q.B1(a,""+g.a,"\u0641\u064a \u0631\u062d\u0644\u062a\u064a",B.dJ),q.B1(a,""+e,"\u062a\u0645\u062a \u0632\u064a\u0627\u0631\u062a\u0647\u0627",B.rj),q.B1(a,""+h.w+"/8","\u0623\u0641\u0636\u0644 \u0646\u062a\u064a\u062c\u0629",B.ry)],l),B.p,B.m,B.n,0)
@@ -101879,7 +101879,7 @@ break}p.T(new A.aF4(p,o))
 case 1:return A.N(q,r)}})
 return A.O($async$zz,r)},
 C(a){var s,r,q=this,p=null,o=$.aVA().a,n=A.pP(p,p,p,!0,!0,p,p,1,p,p,p,!1,p,!1,p,p,p,p,!0,p,p,p,p,p,B.a9Q,p,p,p,1,p,!0),m=t.p,l=A.b([A.U("\u0627\u0644\u0625\u0635\u062f\u0627\u0631 \u0627\u0644\u062d\u0627\u0644\u064a: 1.0.1",p,p,p,A.w(a).ok.w,p,p)],m)
-l.push(new A.aH(B.qv,A.am2("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-0600",A.w(a).ok.z,p),p))
+l.push(new A.aH(B.qv,A.am2("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-0610",A.w(a).ok.z,p),p))
 l.push(B.av)
 s=q.e
 r=s?p:q.gacW()
