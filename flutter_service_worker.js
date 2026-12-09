@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE = 'masr-lel-gamie-v2';
+var CACHE = 'masr-lel-gamie-v3';
 
 var CORE = [
   './',
