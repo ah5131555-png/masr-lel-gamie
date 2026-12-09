@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE = 'web-2026-12-09-0650';
+var CACHE = 'web-2026-12-09-0700';
 
 var CORE = [
   './',
@@ -113,6 +113,22 @@ self.addEventListener('fetch', function (event) {
             resolve(hit || caches.match('./'));
           });
         });
+      })
+    );
+    return;
+  }
+  var path = url.pathname;
+  var fresh = /(main\.dart\.js|flutter_bootstrap\.js|flutter\.js|index\.html|version-web\.json)$/.test(path);
+  if (fresh) {
+    event.respondWith(
+      fetch(new Request(req.url, { cache: 'no-cache' })).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req);
       })
     );
     return;
