@@ -68,7 +68,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-1200';
+    window.__BUILD__ = 'web-2026-12-09-1210';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
@@ -136,6 +136,35 @@
       }
       window.addEventListener('pageshow', pinHost);
     })();
+  </script>
+  <script>
+    window.__geoReport = function () {
+      try {
+        var tp = document.getElementById('sa-top-probe');
+        if (!tp) {
+          tp = document.createElement('div');
+          tp.id = 'sa-top-probe';
+          tp.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none;';
+          document.body.appendChild(tp);
+        }
+        var fv = document.querySelector('flutter-view');
+        var cv = document.querySelector('canvas');
+        function rect(e) { if (!e) { return 'لا يوجد'; } var r = e.getBoundingClientRect(); return Math.round(r.top) + '..' + Math.round(r.bottom) + ' ارتفاع ' + Math.round(r.height); }
+        var bt = document.getElementById('sa-probe');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        var vv = window.visualViewport;
+        return [
+          'نافذة ' + window.innerHeight + '، مستند ' + document.documentElement.clientHeight + '، مرئي ' + (vv ? Math.round(vv.height) : -1),
+          'قماش ' + rect(cv),
+          'مضيف ' + rect(fv),
+          'حاشية أعلى ' + Math.round(tp.getBoundingClientRect().height) + '، أسفل ' + (bt ? Math.round(bt.getBoundingClientRect().height) : -1),
+          'وضع مستقل ' + (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches ? 'نعم' : 'لا'),
+          'لون الواجهة ' + (meta ? meta.content : '-'),
+          'خلفية html ' + getComputedStyle(document.documentElement).backgroundColor,
+          'خلفية body ' + getComputedStyle(document.body).backgroundColor
+        ].join('\n');
+      } catch (e) { return 'تعذر القراءة'; }
+    };
   </script>
   <script>
     (function () {
