@@ -48,8 +48,22 @@
     (function () {
       var boot = document.getElementById('boot');
       var done = false;
-      function hide() {
+      var t0 = Date.now();
+      var firstRun = false;
+      var planned = false;
+      function hide(force) {
         if (done) { return; }
+        if (!planned) {
+          planned = true;
+          try {
+            var k = 'boot5_' + (window.__BUILD__ || 'x');
+            if (!localStorage.getItem(k)) { firstRun = true; localStorage.setItem(k, '1'); }
+          } catch (e) {}
+        }
+        if (firstRun && !force) {
+          var left = 5000 - (Date.now() - t0);
+          if (left > 0) { setTimeout(function () { hide(true); }, left); return; }
+        }
         done = true;
         boot.className = 'done';
         setTimeout(function () { if (boot && boot.parentNode) { boot.parentNode.removeChild(boot); } }, 600);
@@ -58,11 +72,11 @@
       setTimeout(function () {
         if (!done && !document.querySelector('flt-glass-pane')) { document.getElementById('bootFail').style.display = 'block'; }
       }, 20000);
-      setTimeout(hide, 45000);
+      setTimeout(function () { hide(true); }, 45000);
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-0700';
+    window.__BUILD__ = 'web-2026-12-09-0720';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
