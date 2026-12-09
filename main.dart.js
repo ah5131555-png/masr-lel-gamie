@@ -101080,7 +101080,7 @@ l=g.ay
 l=A.U(l==="\u0628\u062f\u0648\u0646"?"\u0628\u062f\u0648\u0646 \u0627\u062d\u062a\u064a\u0627\u062c \u062e\u0627\u0635":"\u0627\u062d\u062a\u064a\u0627\u062c: "+l,h,h,h,h,h,h)
 k=t.p
 l=A.b([o,B.av,n,B.cd,new A.MV(m,l,h),B.bG,new A.qx(B.Ff,!0,new A.ajd(a),h,h,h,h,B.p,h,!1,h,!0,h,new A.Hp(B.aaf,B.rV,h,h,h),h)],k)
-l.push(new A.aE(B.lm,A.U("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-1120",h,h,h,A.em(h,h,B.j.aW(0.8),h,h,h,h,h,h,h,h,11,h,h,h,h,h,!0,h,h,h,h,h,h,h,h),h,h),h))
+l.push(new A.aE(B.lm,A.U("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-1130",h,h,h,A.em(h,h,B.j.aW(0.8),h,h,h,h,h,h,h,h,11,h,h,h,h,h,!0,h,h,h,h,h,h,h,h),h,h),h))
 q=A.c0(h,A.bq(l,B.q,h,B.m,B.n),B.p,h,h,new A.bb(h,h,h,p,h,new A.eP(B.fc,B.ds,B.bf,q,h,h),B.J),h,h,h,h,B.eq,h,h,h)
 p=this.a
 f=A.bC(A.b([p.B3(a,""+e.a,"\u0645\u0641\u0636\u0644\u0629",B.fI),p.B3(a,""+f.a,"\u0641\u064a \u0631\u062d\u0644\u062a\u064a",B.dI),p.B3(a,""+d,"\u062a\u0645\u062a \u0632\u064a\u0627\u0631\u062a\u0647\u0627",B.ri),p.B3(a,""+g.w+"/8","\u0623\u0641\u0636\u0644 \u0646\u062a\u064a\u062c\u0629",B.rx)],k),B.q,B.m,B.n,0)
@@ -102184,7 +102184,7 @@ break}p.S(new A.aFn(p,o))
 case 1:return A.N(q,r)}})
 return A.O($async$zF,r)},
 C(a){var s,r,q=this,p=null,o=$.aW1().a,n=A.pW(p,p,p,!0,!0,p,p,1,p,p,p,!1,p,!1,p,p,p,p,!0,p,p,p,p,p,B.a9w,p,p,p,1,p,!0),m=t.p,l=A.b([A.U("\u0627\u0644\u0625\u0635\u062f\u0627\u0631 \u0627\u0644\u062d\u0627\u0644\u064a: 1.0.1",p,p,p,A.w(a).ok.w,p,p)],m)
-l.push(new A.aE(B.qu,A.ED("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-1120",A.w(a).ok.z,p),p))
+l.push(new A.aE(B.qu,A.ED("\u0646\u0633\u062e\u0629 \u0627\u0644\u0648\u064a\u0628: web-2026-12-09-1130",A.w(a).ok.z,p),p))
 s=t.w
 l.push(new A.aE(B.qt,A.ED("\u0642\u064a\u0627\u0633 \u0627\u0644\u0634\u0627\u0634\u0629: "+A.b9U()+"\u060c \u062a\u062e\u0637\u064a\u0637 "+B.e.aO(A.be(a,p,s).w.a.b)+"\u060c \u062d\u0627\u0634\u064a\u0629 "+B.e.aO(A.be(a,p,s).w.r.d),A.w(a).ok.Q,p),p))
 l.push(new A.aE(B.qt,A.ED("\u0627\u0644\u0634\u0631\u064a\u0637: "+A.b9Q(A.be(a,p,s).w.a.b),A.w(a).ok.Q,p),p))

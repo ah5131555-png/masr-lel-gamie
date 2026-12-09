@@ -68,7 +68,7 @@
     })();
   </script>
   <script>
-    window.__BUILD__ = 'web-2026-12-09-1120';
+    window.__BUILD__ = 'web-2026-12-09-1130';
     (function () {
       if (!('serviceWorker' in navigator)) { return; }
       var reg = null;
@@ -104,6 +104,37 @@
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') { check(); }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      function pxH() {
+        var vv = window.visualViewport;
+        var h = (vv && vv.height) ? vv.height : window.innerHeight;
+        return Math.max(1, Math.round(h));
+      }
+      var last = 0;
+      function pinHost() {
+        var h = pxH();
+        var els = document.querySelectorAll('flutter-view, flt-glass-pane, flt-scene-host');
+        if (!els.length) { return; }
+        for (var i = 0; i < els.length; i++) { els[i].style.setProperty('height', h + 'px', 'important'); }
+        if (h !== last) { last = h; }
+        window.dispatchEvent(new Event('resize'));
+      }
+      window.__pinHost = pinHost;
+      var tries = 0;
+      var t = setInterval(function () {
+        pinHost();
+        if (++tries > 40) { clearInterval(t); }
+      }, 500);
+      window.addEventListener('load', pinHost);
+      window.addEventListener('orientationchange', function () { setTimeout(pinHost, 120); });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function () { setTimeout(pinHost, 60); });
+        window.visualViewport.addEventListener('scroll', function () { setTimeout(pinHost, 60); });
+      }
+      window.addEventListener('pageshow', pinHost);
     })();
   </script>
   <script>
